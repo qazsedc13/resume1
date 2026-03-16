@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Николай Ковалёв — Data Engineer">
-    <title>$ run nikolay_pipeline</title>
+    <meta name="description" content="Николай Ковалев — Data Engineer">
+    <title>nikolay_career_pipeline | Airflow</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,356 +14,320 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bg-grid"></div>
+    <div class="airflow-bg"></div>
     
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span class="nav-logo">⟨/⟩</span>
+            <span class="nav-brand">Airflow</span>
+            <div class="nav-divider"></div>
+            <a href="#" class="nav-link active">DAGs</a>
+            <a href="#" class="nav-link">Browse</a>
+            <a href="#" class="nav-link">Admin</a>
+            <a href="#" class="nav-link">Docs</a>
+        </div>
+        <div class="nav-right">
+            <span class="nav-user">nikolay</span>
+        </div>
+    </nav>
+
     <div class="container">
-        <section class="terminal" id="terminal">
-            <div class="terminal-header">
-                <div class="terminal-buttons">
-                    <span class="btn close"></span>
-                    <span class="btn minimize"></span>
-                    <span class="btn maximize"></span>
+        <header class="dag-header">
+            <div class="dag-info">
+                <h1 class="dag-id">nikolay_career_pipeline</h1>
+                <div class="dag-meta">
+                    <span class="meta-item">
+                        <span class="meta-label">Owner</span>
+                        <span class="meta-value">Николай Ковалев</span>
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-label">Schedule</span>
+                        <span class="meta-value">@career</span>
+                    </span>
+                    <span class="meta-item">
+                        <span class="meta-label">Last Run</span>
+                        <span class="meta-value status-success">success</span>
+                    </span>
                 </div>
-                <span class="terminal-title">nikolay_pipeline — bash</span>
             </div>
-            <div class="terminal-body">
-                <div class="terminal-output" id="output">
-                    <p class="line prompt">$ <span class="command">run nikolay_pipeline</span></p>
-                    <p class="line system" id="line1">Initializing pipeline<span class="cursor">...</span></p>
+            <button class="trigger-btn" id="triggerBtn" onclick="runDAG()">
+                <span class="btn-icon">▶</span>
+                Trigger DAG
+            </button>
+        </header>
+
+        <div class="dag-view" id="dagView">
+            <div class="graph-container">
+                <svg class="dag-graph" viewBox="0 0 940 280">
+                    <defs>
+                        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                            <path d="M0,0 L8,4 L0,8 Z" fill="#22D3EE"/>
+                        </marker>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <g class="nodes">
+                        <g class="node" data-task="start" onclick="openTask('start')">
+                            <circle cx="50" cy="140" r="20" fill="#1E293B" stroke="#22D3EE" stroke-width="2"/>
+                            <text x="50" y="145" text-anchor="middle" fill="#22D3EE" font-size="10">▶</text>
+                            <text x="50" y="180" text-anchor="middle" fill="#94A3B8" font-size="9">START</text>
+                        </g>
+                        
+                        <g class="node" data-task="about" onclick="openTask('about')">
+                            <rect x="130" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-about"/>
+                            <text x="175" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">about_me</text>
+                        </g>
+                        
+                        <g class="node" data-task="skills" onclick="openTask('skills')">
+                            <rect x="260" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-skills"/>
+                            <text x="305" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">skills</text>
+                        </g>
+                        
+                        <g class="node" data-task="stack" onclick="openTask('stack')">
+                            <rect x="390" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-stack"/>
+                            <text x="435" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">tech_stack</text>
+                        </g>
+                        
+                        <g class="node" data-task="experience" onclick="openTask('experience')">
+                            <rect x="520" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-experience"/>
+                            <text x="565" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">experience</text>
+                        </g>
+                        
+                        <g class="node" data-task="courses" onclick="openTask('courses')">
+                            <rect x="650" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-courses"/>
+                            <text x="695" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">training</text>
+                        </g>
+                        
+                        <g class="node" data-task="contact" onclick="openTask('contact')">
+                            <rect x="780" y="120" width="90" height="40" rx="4" fill="#1E293B" stroke="#22C55E" stroke-width="2" class="task-box" id="task-contact"/>
+                            <text x="825" y="145" text-anchor="middle" fill="#22C55E" font-size="10" font-family="JetBrains Mono">contact</text>
+                        </g>
+                        
+                        <g class="node" data-task="end">
+                            <circle cx="910" cy="140" r="24" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+                            <text x="910" y="146" text-anchor="middle" fill="#22C55E" font-size="14">✓</text>
+                            <text x="910" y="185" text-anchor="middle" fill="#94A3B8" font-size="9">END</text>
+                        </g>
+                    </g>
+                    
+                    <g class="edges">
+                        <line x1="70" y1="140" x2="130" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="220" y1="140" x2="260" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="350" y1="140" x2="390" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="480" y1="140" x2="520" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="610" y1="140" x2="650" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="740" y1="140" x2="780" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                        <line x1="870" y1="140" x2="888" y2="140" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrow)"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="task-detail" id="taskDetail">
+            <div class="detail-header">
+                <h2 id="detailTitle">Task Instance</h2>
+                <button class="close-btn" onclick="closeTask()">×</button>
+            </div>
+            <div class="detail-content" id="detailContent">
+                <div class="detail-meta">
+                    <span class="detail-row"><span class="detail-label">Task ID:</span><span class="detail-value" id="detailId">-</span></span>
+                    <span class="detail-row"><span class="detail-label">State:</span><span class="detail-value status-success" id="detailState">success</span></span>
+                    <span class="detail-row"><span class="detail-label">Start Date:</span><span class="detail-value" id="detailDate">-</span></span>
+                    <span class="detail-row"><span class="detail-label">Duration:</span><span class="detail-value" id="detailDuration">-</span></span>
                 </div>
-                <div class="pipeline-graph" id="pipeline" style="display: none;">
-                    <div class="graph-title">QUERY EXECUTION FLOW</div>
-                    <svg class="flow-diagram" viewBox="0 0 800 200">
-                        <defs>
-                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                                <polygon points="0 0, 10 3.5, 0 7" fill="#00E5FF"/>
-                            </marker>
-                            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" style="stop-color:#00E5FF;stop-opacity:0" />
-                                <stop offset="50%" style="stop-color:#00E5FF;stop-opacity:1" />
-                                <stop offset="100%" style="stop-color:#7C4DFF;stop-opacity:1" />
-                            </linearGradient>
-                        </defs>
-                        <path class="flow-line" d="M 50 100 L 130 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
-                        <rect class="node" x="130" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
-                        <text class="node-text" x="180" y="95" text-anchor="middle" fill="#00E5FF">ABOUT</text>
-                        <text class="node-sub" x="180" y="115" text-anchor="middle" fill="#7C4DFF">nikolay_profile</text>
-                        
-                        <path class="flow-line" d="M 230 100 L 310 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
-                        <rect class="node" x="310" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
-                        <text class="node-text" x="360" y="95" text-anchor="middle" fill="#00E5FF">SKILLS</text>
-                        <text class="node-sub" x="360" y="115" text-anchor="middle" fill="#7C4DFF">transformations</text>
-                        
-                        <path class="flow-line" d="M 410 100 L 490 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
-                        <rect class="node" x="490" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
-                        <text class="node-text" x="540" y="95" text-anchor="middle" fill="#00E5FF">STACK</text>
-                        <text class="node-sub" x="540" y="115" text-anchor="middle" fill="#7C4DFF">schema</text>
-                        
-                        <path class="flow-line" d="M 590 100 L 670 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
-                        <rect class="node" x="670" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
-                        <text class="node-text" x="720" y="95" text-anchor="middle" fill="#00E5FF">CONTACT</text>
-                        <text class="node-sub" x="720" y="115" text-anchor="middle" fill="#7C4DFF">output</text>
-                    </svg>
-                    <p class="line success">✓ Pipeline executed successfully in 1.2s</p>
-                    <p class="line info">Scroll to explore the pipeline →</p>
+                <div class="detail-logs" id="detailLogs">
+                    <pre id="detailLogsContent"></pre>
+                </div>
+            </div>
+        </div>
+
+        <section class="metrics-panel">
+            <h3 class="panel-title">Pipeline Metrics</h3>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-num">14.8</span>
+                    <span class="metric-unit">лет</span>
+                    <span class="metric-name">Total Experience</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">3</span>
+                    <span class="metric-unit">года</span>
+                    <span class="metric-name">Data Engineering</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">100</span>
+                    <span class="metric-unit">%</span>
+                    <span class="metric-name">Success Rate</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-num">-83</span>
+                    <span class="metric-unit">%</span>
+                    <span class="metric-name">Time Reduced</span>
                 </div>
             </div>
         </section>
-
-        <main class="main-content" id="main">
-            <section class="dataset-section" id="about">
-                <div class="section-header">
-                    <span class="section-badge">RAW DATA</span>
-                    <h2 class="section-title">nikolay_profile</h2>
-                </div>
-                <div class="json-view">
-                    <pre><code>{
-  <span class="key">"name"</span>: <span class="string">"Николай Ковалёв"</span>,
-  <span class="key">"role"</span>: <span class="string">"Data Engineer"</span>,
-  <span class="key">"location"</span>: <span class="string">"Новосибирск, Россия"</span>,
-  <span class="key">"focus"</span>: <span class="string">"Data Platforms / ETL / Analytics"</span>,
-  <span class="key">"experience"</span>: <span class="number">14.8</span>,
-  <span class="key">"salary_expectation"</span>: <span class="number">250000</span>,
-  <span class="key">"status"</span>: <span class="string">"open_to_work"</span>
-}</code></pre>
-                </div>
-            </section>
-
-            <section class="transform-section" id="skills">
-                <div class="section-header">
-                    <span class="section-badge">PROCESSING</span>
-                    <h2 class="section-title">transformations</h2>
-                </div>
-                <div class="transform-grid">
-                    <div class="transform-card">
-                        <div class="transform-icon">⚡</div>
-                        <h3>Data Processing</h3>
-                        <ul>
-                            <li><span class="tag">Python</span> ETL pipelines</li>
-                            <li><span class="tag">SQL</span> queries & optimization</li>
-                            <li><span class="tag">VBA</span> macros & automation</li>
-                        </ul>
-                    </div>
-                    <div class="transform-card">
-                        <div class="transform-icon">🔄</div>
-                        <h3>Data Warehousing</h3>
-                        <ul>
-                            <li><span class="tag">PostgreSQL</span></li>
-                            <li><span class="tag">MySQL</span></li>
-                            <li><span class="tag">MS SQL</span></li>
-                            <li><span class="tag">ClickHouse</span></li>
-                            <li><span class="tag">Oracle PL/SQL</span></li>
-                        </ul>
-                    </div>
-                    <div class="transform-card">
-                        <div class="transform-icon">📊</div>
-                        <h3>BI & Analytics</h3>
-                        <ul>
-                            <li><span class="tag">Power BI</span></li>
-                            <li><span class="tag">Power Query</span></li>
-                            <li><span class="tag">Power Pivot</span></li>
-                            <li><span class="tag">Excel</span> advanced</li>
-                        </ul>
-                    </div>
-                    <div class="transform-card">
-                        <div class="transform-icon">🛠</div>
-                        <h3>Tools & DevOps</h3>
-                        <ul>
-                            <li><span class="tag">Git</span></li>
-                            <li><span class="tag">Jira</span></li>
-                            <li><span class="tag">Pandas</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="schema-section" id="stack">
-                <div class="section-header">
-                    <span class="section-badge">STORAGE</span>
-                    <h2 class="section-title">tech_stack_schema</h2>
-                </div>
-                <div class="schema-view">
-                    <div class="schema-table">
-                        <div class="table-header">
-                            <span class="table-icon">📁</span>
-                            languages
-                        </div>
-                        <ul class="table-fields">
-                            <li><span class="field-type">VARCHAR</span> Python</li>
-                            <li><span class="field-type">VARCHAR</span> SQL</li>
-                        </ul>
-                    </div>
-                    <div class="schema-table">
-                        <div class="table-header">
-                            <span class="table-icon">⚙️</span>
-                            processing
-                        </div>
-                        <ul class="table-fields">
-                            <li><span class="field-type">VARCHAR</span> Power BI</li>
-                            <li><span class="field-type">VARCHAR</span> Power Query</li>
-                            <li><span class="field-type">VARCHAR</span> Pandas</li>
-                        </ul>
-                    </div>
-                    <div class="schema-table">
-                        <div class="table-header">
-                            <span class="table-icon">💾</span>
-                            databases
-                        </div>
-                        <ul class="table-fields">
-                            <li><span class="field-type">VARCHAR</span> PostgreSQL</li>
-                            <li><span class="field-type">VARCHAR</span> MySQL</li>
-                            <li><span class="field-type">VARCHAR</span> MS SQL</li>
-                            <li><span class="field-type">VARCHAR</span> ClickHouse</li>
-                            <li><span class="field-type">VARCHAR</span> Oracle</li>
-                        </ul>
-                    </div>
-                    <div class="schema-table">
-                        <div class="table-header">
-                            <span class="table-icon">🔧</span>
-                            tools
-                        </div>
-                        <ul class="table-fields">
-                            <li><span class="field-type">VARCHAR</span> Excel</li>
-                            <li><span class="field-type">VARCHAR</span> Git</li>
-                            <li><span class="field-type">VARCHAR</span> Jira</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="experience-section" id="experience">
-                <div class="section-header">
-                    <span class="section-badge">PIPELINE</span>
-                    <h2 class="section-title">job_history</h2>
-                </div>
-                <div class="dag-view">
-                    <div class="dag-node">
-                        <div class="dag-status success">✓</div>
-                        <div class="dag-content">
-                            <span class="dag-date">2023 — н.в.</span>
-                            <h3>Сбербанк</h3>
-                            <p class="dag-role">Ведущий инженер по разработке</p>
-                            <p class="dag-dept">УРМ группы разработки управления развития технологий</p>
-                            <ul class="dag-tasks">
-                                <li>Выгрузка данных из БД</li>
-                                <li>Анализ и визуализация данных</li>
-                                <li>Автоматизация и разработка ПО</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="dag-node">
-                        <div class="dag-status success">✓</div>
-                        <div class="dag-content">
-                            <span class="dag-date">2022 — 2023</span>
-                            <h3>Сбербанк</h3>
-                            <p class="dag-role">Главный / Ведущий специалист</p>
-                            <p class="dag-dept">Центр корпоративных решений</p>
-                            <ul class="dag-tasks">
-                                <li>Выгрузка данных</li>
-                                <li>Анализ и визуализация</li>
-                                <li>Автоматизация</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="dag-node">
-                        <div class="dag-status success">✓</div>
-                        <div class="dag-content">
-                            <span class="dag-date">2017 — 2022</span>
-                            <h3>Сбербанк</h3>
-                            <p class="dag-role">Главный специалист</p>
-                            <p class="dag-dept">Сервисный Центр "Архив"</p>
-                            <ul class="dag-tasks">
-                                <li>SQL-запросы</li>
-                                <li>VBA-макросы</li>
-                                <li>Администрирование ИБ</li>
-                            </ul>
-                            <p class="dag-achievement">Оптимизация: 5ч → 30мин</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="metrics-section">
-                <div class="section-header">
-                    <span class="section-badge">OBSERVABILITY</span>
-                    <h2 class="section-title">engineer_metrics</h2>
-                </div>
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-value">14.8<span class="metric-unit">лет</span></div>
-                        <div class="metric-label">Total Experience</div>
-                        <div class="metric-bar"><div class="metric-fill" style="width: 95%"></div></div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">3<span class="metric-unit">года</span></div>
-                        <div class="metric-label">Data Engineering</div>
-                        <div class="metric-bar"><div class="metric-fill" style="width: 60%"></div></div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">100<span class="metric-unit">%</span></div>
-                        <div class="metric-label">Pipeline Success Rate</div>
-                        <div class="metric-bar"><div class="metric-fill" style="width: 100%"></div></div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-value">-83<span class="metric-unit">%</span></div>
-                        <div class="metric-label">Report Time Reduction</div>
-                        <div class="metric-bar"><div class="metric-fill accent" style="width: 83%"></div></div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="courses-section">
-                <div class="section-header">
-                    <span class="section-badge">UPDATES</span>
-                    <h2 class="section-title">training_logs</h2>
-                </div>
-                <div class="courses-table">
-                    <div class="course-row header">
-                        <span>Курс</span>
-                        <span>Категория</span>
-                        <span>Год</span>
-                    </div>
-                    <div class="course-row"><span>Промпт-инжиниринг</span><span class="tag">AI</span><span>2025</span></div>
-                    <div class="course-row"><span>ИИ-агенты GigaAgentBuilder</span><span class="tag">AI</span><span>2025</span></div>
-                    <div class="course-row"><span>Illusio: когнитивные искажения</span><span class="tag">AI</span><span>2024</span></div>
-                    <div class="course-row"><span>Энергия и выгорание</span><span class="tag">Soft</span><span>2024</span></div>
-                    <div class="course-row"><span>Основы SQL</span><span class="tag">Tech</span><span>2020</span></div>
-                    <div class="course-row"><span>Power BI</span><span class="tag">BI</span><span>2019</span></div>
-                </div>
-            </section>
-
-            <section class="contact-section" id="contact">
-                <div class="section-header">
-                    <span class="section-badge">OUTPUT</span>
-                    <h2 class="section-title">pipeline_complete</h2>
-                </div>
-                <div class="output-box">
-                    <div class="output-status">
-                        <span class="status-icon">✓</span>
-                        <span class="status-text">SUCCESS</span>
-                    </div>
-                    <p class="output-message">Query completed. Ready for next pipeline.</p>
-                    <div class="contact-links">
-                        <a href="mailto:1nikolaykovalev@gmail.com" class="contact-btn primary">
-                            <span class="btn-icon">✉</span>
-                            Email
-                        </a>
-                        <a href="tel:+79994519174" class="contact-btn">
-                            <span class="btn-icon">☎</span>
-                            Phone
-                        </a>
-                        <a href="http://vk.com/kovalevnikolay" target="_blank" class="contact-btn">
-                            <span class="btn-icon">◉</span>
-                            VK
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer class="footer">
-            <div class="footer-line"></div>
-            <p>nikolay_pipeline v1.0 // 2026 // Data Engineer</p>
-        </footer>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const lines = [
-                { text: 'Initializing pipeline', delay: 500 },
-                { text: 'Loading datasets: nikolay_profile', delay: 1200 },
-                { text: 'Running transformations...', delay: 2000 },
-                { text: '✓ Pipeline executed successfully', delay: 2800, type: 'success' }
-            ];
-
-            let currentLine = 0;
-            
-            function showNextLine() {
-                if (currentLine >= lines.length) {
-                    document.getElementById('output').style.display = 'none';
-                    document.getElementById('pipeline').style.display = 'block';
-                    document.getElementById('main').style.display = 'block';
-                    return;
-                }
-
-                const line = lines[currentLine];
-                const output = document.getElementById('output');
-                
-                if (currentLine > 0) {
-                    const p = document.createElement('p');
-                    p.className = line.type === 'success' ? 'line success' : 'line';
-                    p.textContent = line.text;
-                    output.appendChild(p);
-                } else {
-                    const el = document.getElementById('line1');
-                    el.innerHTML = line.text + '<span class="cursor">...</span>';
-                }
-                
-                currentLine++;
-                setTimeout(showNextLine, line.delay);
+        const taskData = {
+            about: {
+                title: 'about_me',
+                date: '1987-03-13',
+                duration: '39 years',
+                logs: `[INFO] Starting data engineering career
+[INFO] Building foundational skills
+[INFO] Specializing in data platforms
+[INFO] Focus: ETL, Analytics, Data Warehousing
+[INFO] Status: ready_to_join`,
+                content: `Data Engineer с опытом в банковской сфере. Специализируюсь на выгрузке и анализе данных, визуализации, автоматизации процессов и разработке ПО.`
+            },
+            skills: {
+                title: 'skills',
+                date: '2016-01',
+                duration: 'continuous',
+                logs: `[INFO] Loading skills dataset
+[INFO] Processing transformations
+[INFO] Applying ETL pipelines
+[INFO] Core skills loaded: Python, SQL
+[INFO] BI tools: Power BI, Power Query`,
+                content: `Python, SQL, Power BI, Power Query, Power Pivot, Pandas, ClickHouse, PostgreSQL, MySQL, MS SQL, Oracle PL/SQL, Excel, Git, Jira`
+            },
+            stack: {
+                title: 'tech_stack',
+                date: '2016-2025',
+                duration: '9 years',
+                logs: `[INFO] Building data architecture
+[INFO] Kafka → Spark → Snowflake flow
+[INFO] Database schema optimized
+[INFO] Storage: PostgreSQL, MySQL, ClickHouse
+[INFO] BI: Power BI, Excel`,
+                content: `Python, SQL, Power BI, Power Query, Power Pivot, Pandas, ClickHouse, PostgreSQL, MySQL, MS SQL, Oracle, Excel, Git, Jira`
+            },
+            experience: {
+                title: 'experience',
+                date: '2017-present',
+                duration: '8+ years',
+                logs: `[INFO] Loading job history
+[INFO] 2023-present: Sberbank, Ведущий инженер
+[INFO] 2022-2023: Sberbank, Главный специалист
+[INFO] 2017-2022: Sberbank, Главный специалист
+[INFO] Achievements: 5h → 30min optimization`,
+                content: `Сбербанк (2017-н.в.) — Data Engineer, анализ данных, визуализация, автоматизация, SQL, VBA`
+            },
+            courses: {
+                title: 'training',
+                date: '2019-2025',
+                duration: 'continuous',
+                logs: `[INFO] Loading training logs
+[INFO] 2025: AI/ML courses (GigaAgentBuilder)
+[INFO] 2024: Soft skills, Sber OS
+[INFO] 2022: Financial literacy
+[INFO] 2020: SQL basics
+[INFO] 2019: Power BI`,
+                content: `Промпт-инжиниринг, GigaAgentBuilder, Основы SQL, Power BI, Гражданская оборона, Энергия и выгорание`
+            },
+            contact: {
+                title: 'contact',
+                date: 'instant',
+                duration: '0.1s',
+                logs: `[INFO] Pipeline complete
+[INFO] Ready for collaboration
+[INFO] Contact channels:
+[INFO] - Email: 1nikolaykovalev@gmail.com
+[INFO] - Phone: +7 999 451-91-74
+[INFO] - VK: vk.com/kovalevnikolay
+[INFO] Waiting for next opportunity`,
+                content: `Email: 1nikolaykovalev@gmail.com | Тел: +7 999 451-91-74 | VK: vk.com/kovalevnikolay`
             }
+        };
 
-            setTimeout(showNextLine, 800);
+        const taskOrder = ['about', 'skills', 'stack', 'experience', 'courses', 'contact'];
+
+        let dagRun = false;
+
+        function runDAG() {
+            if (dagRun) {
+                resetDAG();
+                return;
+            }
+            dagRun = true;
+            
+            const btn = document.getElementById('triggerBtn');
+            btn.innerHTML = '<span class="btn-icon">⟳</span> Running...';
+            
+            const taskIds = ['task-about', 'task-skills', 'task-stack', 'task-experience', 'task-courses', 'task-contact'];
+            
+            taskIds.forEach((taskId, index) => {
+                setTimeout(() => {
+                    const el = document.getElementById(taskId);
+                    el.style.stroke = '#22D3EE';
+                    el.style.fill = 'rgba(34, 211, 238, 0.1)';
+                    el.style.filter = 'url(#glow)';
+                    
+                    const taskKey = taskOrder[index];
+                    openTask(taskKey, true);
+                }, index * 800);
+            });
+            
+            setTimeout(() => {
+                btn.innerHTML = '<span class="btn-icon">↻</span> Restart DAG';
+            }, taskIds.length * 800 + 500);
+        }
+
+        function resetDAG() {
+            const taskIds = ['task-about', 'task-skills', 'task-stack', 'task-experience', 'task-courses', 'task-contact'];
+            
+            taskIds.forEach(taskId => {
+                const el = document.getElementById(taskId);
+                el.style.stroke = '#22C55E';
+                el.style.fill = '#1E293B';
+                el.style.filter = 'none';
+            });
+            
+            closeTask();
+            
+            dagRun = false;
+            const btn = document.getElementById('triggerBtn');
+            btn.innerHTML = '<span class="btn-icon">▶</span> Trigger DAG';
+        }
+
+        function openTask(taskId, auto = false) {
+            if (!dagRun && taskId !== 'about') {
+                if (!auto) {
+                    alert('Сначала запустите DAG (Trigger DAG)');
+                }
+                return;
+            }
+            
+            const data = taskData[taskId];
+            if (!data) return;
+            
+            document.getElementById('detailId').textContent = data.title;
+            document.getElementById('detailDate').textContent = data.date;
+            document.getElementById('detailDuration').textContent = data.duration;
+            document.getElementById('detailLogsContent').textContent = data.logs;
+            
+            const detail = document.getElementById('taskDetail');
+            detail.classList.add('open');
+            detail.style.display = 'block';
+        }
+
+        function closeTask() {
+            document.getElementById('taskDetail').classList.remove('open');
+            document.getElementById('taskDetail').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const nodes = document.querySelectorAll('.node');
+            nodes.forEach(node => {
+                node.style.cursor = 'pointer';
+            });
         });
     </script>
 </body>
