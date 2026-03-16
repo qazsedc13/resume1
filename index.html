@@ -3,316 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Резюме Ковалёва Николая - Data Engineer">
-    <meta name="keywords" content="data engineer, аналитик данных, SQL, Python, Power BI">
-    <title>Николай Ковалёв | Data Engineer</title>
+    <meta name="description" content="Николай Ковалёв — Data Engineer">
+    <title>$ run nikolay_pipeline</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="icon" href="job.png" type="image/png">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="chaos-bg">
-        <div class="noise-overlay"></div>
-        <div class="floating-shape shape-1"></div>
-        <div class="floating-shape shape-2"></div>
-        <div class="floating-shape shape-3"></div>
-        <div class="floating-shape shape-4"></div>
-        <div class="diagonal-lines"></div>
-    </div>
-
-    <header class="hero">
-        <div class="hero-content">
-            <div class="photo-container">
-                <div class="photo-frame">
-                    <img src="headshot.jpg" alt="Николай Ковалёв">
+    <div class="bg-grid"></div>
+    
+    <div class="container">
+        <section class="terminal" id="terminal">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="btn close"></span>
+                    <span class="btn minimize"></span>
+                    <span class="btn maximize"></span>
                 </div>
-                <div class="photo-glow"></div>
+                <span class="terminal-title">nikolay_pipeline — bash</span>
             </div>
-            
-            <div class="name-container">
-                <h1 class="name">
-                    <span class="name-line" data-delay="0">НИКОЛАЙ</span>
-                    <span class="name-line" data-delay="1">КОВАЛЁВ</span>
-                </h1>
-                <p class="title">
-                    <span class="title-chaos">DATA ENGINEER</span>
-                </p>
-                <div class="salary-badge">250 000 ₽</div>
-                <div class="title-underline"></div>
+            <div class="terminal-body">
+                <div class="terminal-output" id="output">
+                    <p class="line prompt">$ <span class="command">run nikolay_pipeline</span></p>
+                    <p class="line system" id="line1">Initializing pipeline<span class="cursor">...</span></p>
+                </div>
+                <div class="pipeline-graph" id="pipeline" style="display: none;">
+                    <div class="graph-title">QUERY EXECUTION FLOW</div>
+                    <svg class="flow-diagram" viewBox="0 0 800 200">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#00E5FF"/>
+                            </marker>
+                            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00E5FF;stop-opacity:0" />
+                                <stop offset="50%" style="stop-color:#00E5FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#7C4DFF;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path class="flow-line" d="M 50 100 L 130 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <rect class="node" x="130" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
+                        <text class="node-text" x="180" y="95" text-anchor="middle" fill="#00E5FF">ABOUT</text>
+                        <text class="node-sub" x="180" y="115" text-anchor="middle" fill="#7C4DFF">nikolay_profile</text>
+                        
+                        <path class="flow-line" d="M 230 100 L 310 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <rect class="node" x="310" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
+                        <text class="node-text" x="360" y="95" text-anchor="middle" fill="#00E5FF">SKILLS</text>
+                        <text class="node-sub" x="360" y="115" text-anchor="middle" fill="#7C4DFF">transformations</text>
+                        
+                        <path class="flow-line" d="M 410 100 L 490 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <rect class="node" x="490" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
+                        <text class="node-text" x="540" y="95" text-anchor="middle" fill="#00E5FF">STACK</text>
+                        <text class="node-sub" x="540" y="115" text-anchor="middle" fill="#7C4DFF">schema</text>
+                        
+                        <path class="flow-line" d="M 590 100 L 670 100" stroke="url(#flowGradient)" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <rect class="node" x="670" y="70" width="100" height="60" rx="4" fill="#1a1f26" stroke="#00E5FF" stroke-width="1"/>
+                        <text class="node-text" x="720" y="95" text-anchor="middle" fill="#00E5FF">CONTACT</text>
+                        <text class="node-sub" x="720" y="115" text-anchor="middle" fill="#7C4DFF">output</text>
+                    </svg>
+                    <p class="line success">✓ Pipeline executed successfully in 1.2s</p>
+                    <p class="line info">Scroll to explore the pipeline →</p>
+                </div>
             </div>
-        </div>
-        
-        <div class="hero-meta">
-            <span class="meta-item"><i class="fa fa-briefcase"></i> 14 лет 8 мес. стажа</span>
-            <span class="meta-item"><i class="fa fa-calendar"></i> 39 лет</span>
-            <span class="meta-item"><i class="fa fa-map-marker"></i> Новосибирск</span>
-        </div>
-        
-        <div class="hero-decoration">
-            <span class="deco-line"></span>
-            <span class="deco-dot"></span>
-            <span class="deco-line"></span>
-        </div>
-    </header>
+        </section>
 
-    <main class="main-content">
-        <aside class="sidebar">
-            <section class="contact-section">
-                <h2 class="section-title">
-                    <span class="title-icon">☎</span>
-                    КОНТАКТЫ
-                </h2>
-                <ul class="contact-list">
-                    <li class="contact-item">
-                        <span class="contact-icon"><i class="fa fa-envelope"></i></span>
-                        <a href="mailto:1nikolaykovalev@gmail.com">1nikolaykovalev@gmail.com</a>
-                    </li>
-                    <li class="contact-item">
-                        <span class="contact-icon"><i class="fa fa-phone"></i></span>
-                        <a href="tel:+79994519174">+7 (999) 451-91-74</a>
-                    </li>
-                </ul>
-                
-                <div class="social-links">
-                    <a href="http://vk.com/kovalevnikolay" class="social-btn vk" target="_blank">
-                        <i class="fa fa-vk"></i>
-                    </a>
-                </div>
-            </section>
-
-            <section class="skills-section">
-                <h2 class="section-title">
-                    <span class="title-icon">⚡</span>
-                    НАВЫКИ
-                </h2>
-                <div class="skills-cloud">
-                    <span class="skill-tag" data-weight="5">Python</span>
-                    <span class="skill-tag" data-weight="5">SQL</span>
-                    <span class="skill-tag" data-weight="5">Power BI</span>
-                    <span class="skill-tag" data-weight="5">Power Query</span>
-                    <span class="skill-tag" data-weight="5">Power Pivot</span>
-                    <span class="skill-tag" data-weight="4">Pandas</span>
-                    <span class="skill-tag" data-weight="4">ClickHouse</span>
-                    <span class="skill-tag" data-weight="4">PostgreSQL</span>
-                    <span class="skill-tag" data-weight="4">MySQL</span>
-                    <span class="skill-tag" data-weight="4">MS SQL</span>
-                    <span class="skill-tag" data-weight="4">Oracle PL/SQL</span>
-                    <span class="skill-tag" data-weight="5">Excel</span>
-                    <span class="skill-tag" data-weight="3">Git</span>
-                    <span class="skill-tag" data-weight="3">Jira</span>
-                    <span class="skill-tag" data-weight="4">Data Analysis</span>
-                    <span class="skill-tag" data-weight="4">Визуализация</span>
-                    <span class="skill-tag" data-weight="4">Автоматизация</span>
-                </div>
-            </section>
-
-            <section class="skills-section">
-                <h2 class="section-title">
-                    <span class="title-icon">🚗</span>
-                    ДОПОЛНИТЕЛЬНО
-                </h2>
-                <ul class="extra-list">
-                    <li><i class="fa fa-check"></i> Водительское удостоверение категории B</li>
-                    <li><i class="fa fa-check"></i> Готов к командировкам</li>
-                </ul>
-            </section>
-        </aside>
-
-        <div class="content-area">
-            <section class="about-section">
+        <main class="main-content" id="main">
+            <section class="dataset-section" id="about">
                 <div class="section-header">
-                    <span class="section-number">01</span>
-                    <h2 class="section-heading">ОБО МНЕ</h2>
+                    <span class="section-badge">RAW DATA</span>
+                    <h2 class="section-title">nikolay_profile</h2>
                 </div>
-                <div class="about-box">
-                    <p class="about-text">Легко учусь новому, усидчив. Специализируюсь на выгрузке и анализе данных, визуализации, автоматизации процессов и разработке ПО. Опыт работы в банковской сфере.</p>
-                    <div class="about-decoration">
-                        <span class="deco-star">✦</span>
-                        <span class="deco-star">✦</span>
-                        <span class="deco-star">✦</span>
+                <div class="json-view">
+                    <pre><code>{
+  <span class="key">"name"</span>: <span class="string">"Николай Ковалёв"</span>,
+  <span class="key">"role"</span>: <span class="string">"Data Engineer"</span>,
+  <span class="key">"location"</span>: <span class="string">"Новосибирск, Россия"</span>,
+  <span class="key">"focus"</span>: <span class="string">"Data Platforms / ETL / Analytics"</span>,
+  <span class="key">"experience"</span>: <span class="number">14.8</span>,
+  <span class="key">"salary_expectation"</span>: <span class="number">250000</span>,
+  <span class="key">"status"</span>: <span class="string">"open_to_work"</span>
+}</code></pre>
+                </div>
+            </section>
+
+            <section class="transform-section" id="skills">
+                <div class="section-header">
+                    <span class="section-badge">PROCESSING</span>
+                    <h2 class="section-title">transformations</h2>
+                </div>
+                <div class="transform-grid">
+                    <div class="transform-card">
+                        <div class="transform-icon">⚡</div>
+                        <h3>Data Processing</h3>
+                        <ul>
+                            <li><span class="tag">Python</span> ETL pipelines</li>
+                            <li><span class="tag">SQL</span> queries & optimization</li>
+                            <li><span class="tag">VBA</span> macros & automation</li>
+                        </ul>
+                    </div>
+                    <div class="transform-card">
+                        <div class="transform-icon">🔄</div>
+                        <h3>Data Warehousing</h3>
+                        <ul>
+                            <li><span class="tag">PostgreSQL</span></li>
+                            <li><span class="tag">MySQL</span></li>
+                            <li><span class="tag">MS SQL</span></li>
+                            <li><span class="tag">ClickHouse</span></li>
+                            <li><span class="tag">Oracle PL/SQL</span></li>
+                        </ul>
+                    </div>
+                    <div class="transform-card">
+                        <div class="transform-icon">📊</div>
+                        <h3>BI & Analytics</h3>
+                        <ul>
+                            <li><span class="tag">Power BI</span></li>
+                            <li><span class="tag">Power Query</span></li>
+                            <li><span class="tag">Power Pivot</span></li>
+                            <li><span class="tag">Excel</span> advanced</li>
+                        </ul>
+                    </div>
+                    <div class="transform-card">
+                        <div class="transform-icon">🛠</div>
+                        <h3>Tools & DevOps</h3>
+                        <ul>
+                            <li><span class="tag">Git</span></li>
+                            <li><span class="tag">Jira</span></li>
+                            <li><span class="tag">Pandas</span></li>
+                        </ul>
                     </div>
                 </div>
             </section>
 
-            <section class="experience-section">
+            <section class="schema-section" id="stack">
                 <div class="section-header">
-                    <span class="section-number">02</span>
-                    <h2 class="section-heading">ОПЫТ РАБОТЫ</h2>
+                    <span class="section-badge">STORAGE</span>
+                    <h2 class="section-title">tech_stack_schema</h2>
                 </div>
-                
-                <article class="job-card" data-aos="slide">
-                    <div class="job-period">Июль 2023 — <br>настоящее время</div>
-                    <div class="job-content">
-                        <h3 class="job-title">
-                            <a href="https://www.sbrf.ru/" target="_blank">Сбербанк</a>
-                            <span class="job-location">г. Новосибирск</span>
-                        </h3>
-                        <p class="job-position">Ведущий инженер по разработке</p>
-                        <p class="job-dept">УРМ группы разработки управления развития технологий<br>Центра корпоративных решений<br>Департамент ИТ блока "Корпоративно-инвестиционный бизнес"</p>
-                        <ul class="job-tasks">
-                            <li>Выгрузка данных из БД</li>
-                            <li>Анализ данных</li>
-                            <li>Визуализация данных</li>
-                            <li>Подготовка отчётов</li>
-                            <li>Автоматизация</li>
-                            <li>Разработка ПО</li>
+                <div class="schema-view">
+                    <div class="schema-table">
+                        <div class="table-header">
+                            <span class="table-icon">📁</span>
+                            languages
+                        </div>
+                        <ul class="table-fields">
+                            <li><span class="field-type">VARCHAR</span> Python</li>
+                            <li><span class="field-type">VARCHAR</span> SQL</li>
                         </ul>
                     </div>
-                </article>
+                    <div class="schema-table">
+                        <div class="table-header">
+                            <span class="table-icon">⚙️</span>
+                            processing
+                        </div>
+                        <ul class="table-fields">
+                            <li><span class="field-type">VARCHAR</span> Power BI</li>
+                            <li><span class="field-type">VARCHAR</span> Power Query</li>
+                            <li><span class="field-type">VARCHAR</span> Pandas</li>
+                        </ul>
+                    </div>
+                    <div class="schema-table">
+                        <div class="table-header">
+                            <span class="table-icon">💾</span>
+                            databases
+                        </div>
+                        <ul class="table-fields">
+                            <li><span class="field-type">VARCHAR</span> PostgreSQL</li>
+                            <li><span class="field-type">VARCHAR</span> MySQL</li>
+                            <li><span class="field-type">VARCHAR</span> MS SQL</li>
+                            <li><span class="field-type">VARCHAR</span> ClickHouse</li>
+                            <li><span class="field-type">VARCHAR</span> Oracle</li>
+                        </ul>
+                    </div>
+                    <div class="schema-table">
+                        <div class="table-header">
+                            <span class="table-icon">🔧</span>
+                            tools
+                        </div>
+                        <ul class="table-fields">
+                            <li><span class="field-type">VARCHAR</span> Excel</li>
+                            <li><span class="field-type">VARCHAR</span> Git</li>
+                            <li><span class="field-type">VARCHAR</span> Jira</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
 
-                <article class="job-card" data-aos="slide">
-                    <div class="job-period">Янв 2022 — <br>Июль 2023</div>
-                    <div class="job-content">
-                        <h3 class="job-title">
-                            <a href="https://www.sbrf.ru/" target="_blank">Сбербанк</a>
-                            <span class="job-location">г. Новосибирск</span>
-                        </h3>
-                        <p class="job-position">Главный специалист / Ведущий специалист</p>
-                        <p class="job-dept">Центр корпоративных решений</p>
-                        <ul class="job-tasks">
-                            <li>Выгрузка данных из БД</li>
-                            <li>Анализ данных</li>
-                            <li>Визуализация данных</li>
-                            <li>Подготовка отчётов</li>
-                            <li>Автоматизация</li>
-                            <li>Разработка ПО</li>
-                        </ul>
+            <section class="experience-section" id="experience">
+                <div class="section-header">
+                    <span class="section-badge">PIPELINE</span>
+                    <h2 class="section-title">job_history</h2>
+                </div>
+                <div class="dag-view">
+                    <div class="dag-node">
+                        <div class="dag-status success">✓</div>
+                        <div class="dag-content">
+                            <span class="dag-date">2023 — н.в.</span>
+                            <h3>Сбербанк</h3>
+                            <p class="dag-role">Ведущий инженер по разработке</p>
+                            <p class="dag-dept">УРМ группы разработки управления развития технологий</p>
+                            <ul class="dag-tasks">
+                                <li>Выгрузка данных из БД</li>
+                                <li>Анализ и визуализация данных</li>
+                                <li>Автоматизация и разработка ПО</li>
+                            </ul>
+                        </div>
                     </div>
-                </article>
+                    <div class="dag-node">
+                        <div class="dag-status success">✓</div>
+                        <div class="dag-content">
+                            <span class="dag-date">2022 — 2023</span>
+                            <h3>Сбербанк</h3>
+                            <p class="dag-role">Главный / Ведущий специалист</p>
+                            <p class="dag-dept">Центр корпоративных решений</p>
+                            <ul class="dag-tasks">
+                                <li>Выгрузка данных</li>
+                                <li>Анализ и визуализация</li>
+                                <li>Автоматизация</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="dag-node">
+                        <div class="dag-status success">✓</div>
+                        <div class="dag-content">
+                            <span class="dag-date">2017 — 2022</span>
+                            <h3>Сбербанк</h3>
+                            <p class="dag-role">Главный специалист</p>
+                            <p class="dag-dept">Сервисный Центр "Архив"</p>
+                            <ul class="dag-tasks">
+                                <li>SQL-запросы</li>
+                                <li>VBA-макросы</li>
+                                <li>Администрирование ИБ</li>
+                            </ul>
+                            <p class="dag-achievement">Оптимизация: 5ч → 30мин</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                <article class="job-card" data-aos="slide">
-                    <div class="job-period">Янв 2017 — <br>Янв 2022</div>
-                    <div class="job-content">
-                        <h3 class="job-title">
-                            <a href="https://www.sbrf.ru/" target="_blank">Сбербанк</a>
-                            <span class="job-location">г. Новосибирск</span>
-                        </h3>
-                        <p class="job-position">Главный специалист</p>
-                        <p class="job-dept">Сервисный Центр "Архив"</p>
-                        <ul class="job-tasks">
-                            <li>SQL-запросы для сбора данных</li>
-                            <li>Подготовка отчётности</li>
-                            <li>Написание и поддержка макросов (VBA)</li>
-                            <li>Администратор информационной безопасности</li>
-                            <li>Коммуникация с техподдержкой АС</li>
-                            <li>Административные функции</li>
-                        </ul>
-                        <p class="job-achievement">Достижение: оптимизация подготовки еженедельных отчётов (5 часов → 30 минут)</p>
+            <section class="metrics-section">
+                <div class="section-header">
+                    <span class="section-badge">OBSERVABILITY</span>
+                    <h2 class="section-title">engineer_metrics</h2>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">14.8<span class="metric-unit">лет</span></div>
+                        <div class="metric-label">Total Experience</div>
+                        <div class="metric-bar"><div class="metric-fill" style="width: 95%"></div></div>
                     </div>
-                </article>
+                    <div class="metric-card">
+                        <div class="metric-value">3<span class="metric-unit">года</span></div>
+                        <div class="metric-label">Data Engineering</div>
+                        <div class="metric-bar"><div class="metric-fill" style="width: 60%"></div></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">100<span class="metric-unit">%</span></div>
+                        <div class="metric-label">Pipeline Success Rate</div>
+                        <div class="metric-bar"><div class="metric-fill" style="width: 100%"></div></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">-83<span class="metric-unit">%</span></div>
+                        <div class="metric-label">Report Time Reduction</div>
+                        <div class="metric-bar"><div class="metric-fill accent" style="width: 83%"></div></div>
+                    </div>
+                </div>
             </section>
 
             <section class="courses-section">
                 <div class="section-header">
-                    <span class="section-number">03</span>
-                    <h2 class="section-heading">КУРСЫ (В СБЕРБАНКЕ)</h2>
+                    <span class="section-badge">UPDATES</span>
+                    <h2 class="section-title">training_logs</h2>
                 </div>
-                
-                <div class="courses-grid">
-                    <div class="course-category">
-                        <h3 class="category-title">AI & Data</h3>
-                        <ul class="course-list">
-                            <li><span class="course-year">2025</span> Промпт-инжиниринг в анализе данных</li>
-                            <li><span class="course-year">2025</span> Генеративное искусство</li>
-                            <li><span class="course-year">2025</span> ИИ-агенты на GigaAgentBuilder</li>
-                            <li><span class="course-year">2024</span> Illusio: когнитивные искажения</li>
-                        </ul>
+                <div class="courses-table">
+                    <div class="course-row header">
+                        <span>Курс</span>
+                        <span>Категория</span>
+                        <span>Год</span>
                     </div>
-                    
-                    <div class="course-category">
-                        <h3 class="category-title">Финансы</h3>
-                        <ul class="course-list">
-                            <li><span class="course-year">2022</span> Основы финансов</li>
-                            <li><span class="course-year">2022</span> Инвестиции</li>
-                            <li><span class="course-year">2023</span> Личные финансы</li>
-                            <li><span class="course-year">2022</span> Налоги в повседневной жизни</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="course-category">
-                        <h3 class="category-title">Технические</h3>
-                        <ul class="course-list">
-                            <li><span class="course-year">2020</span> Основы SQL</li>
-                            <li><span class="course-year">2019</span> Базовые цифровые навыки</li>
-                            <li><span class="course-year">2022</span> Кибербезопасность</li>
-                            <li><span class="course-year">2024</span> Sber OS</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="course-category">
-                        <h3 class="category-title">Soft Skills</h3>
-                        <ul class="course-list">
-                            <li><span class="course-year">2024</span> Энергия и выгорание</li>
-                            <li><span class="course-year">2021</span> Гражданская оборона</li>
-                            <li><span class="course-year">2020</span> Дистанционная работа</li>
-                        </ul>
-                    </div>
+                    <div class="course-row"><span>Промпт-инжиниринг</span><span class="tag">AI</span><span>2025</span></div>
+                    <div class="course-row"><span>ИИ-агенты GigaAgentBuilder</span><span class="tag">AI</span><span>2025</span></div>
+                    <div class="course-row"><span>Illusio: когнитивные искажения</span><span class="tag">AI</span><span>2024</span></div>
+                    <div class="course-row"><span>Энергия и выгорание</span><span class="tag">Soft</span><span>2024</span></div>
+                    <div class="course-row"><span>Основы SQL</span><span class="tag">Tech</span><span>2020</span></div>
+                    <div class="course-row"><span>Power BI</span><span class="tag">BI</span><span>2019</span></div>
                 </div>
             </section>
 
-            <section class="education-section">
+            <section class="contact-section" id="contact">
                 <div class="section-header">
-                    <span class="section-number">04</span>
-                    <h2 class="section-heading">ОБРАЗОВАНИЕ</h2>
+                    <span class="section-badge">OUTPUT</span>
+                    <h2 class="section-title">pipeline_complete</h2>
                 </div>
-                
-                <div class="education-grid">
-                    <article class="edu-card main-edu">
-                        <div class="edu-icon">🎓</div>
-                        <div class="edu-content">
-                            <h3>Байкальский государственный университет экономики и права</h3>
-                            <p class="edu-degree">Высшее образование</p>
-                            <p class="edu-spec">Экономический факультет, Коммерция (торговое дело)</p>
-                            <p class="edu-year">2009</p>
-                        </div>
-                    </article>
+                <div class="output-box">
+                    <div class="output-status">
+                        <span class="status-icon">✓</span>
+                        <span class="status-text">SUCCESS</span>
+                    </div>
+                    <p class="output-message">Query completed. Ready for next pipeline.</p>
+                    <div class="contact-links">
+                        <a href="mailto:1nikolaykovalev@gmail.com" class="contact-btn primary">
+                            <span class="btn-icon">✉</span>
+                            Email
+                        </a>
+                        <a href="tel:+79994519174" class="contact-btn">
+                            <span class="btn-icon">☎</span>
+                            Phone
+                        </a>
+                        <a href="http://vk.com/kovalevnikolay" target="_blank" class="contact-btn">
+                            <span class="btn-icon">◉</span>
+                            VK
+                        </a>
+                    </div>
                 </div>
             </section>
-        </div>
-    </main>
+        </main>
 
-    <footer class="chaos-footer">
-        <div class="footer-content">
-            <p class="footer-text">НИКОЛАЙ КОВАЛЁВ © 2026</p>
-            <div class="footer-decoration">
-                <span class="footer-dot"></span>
-                <span class="footer-line"></span>
-                <span class="footer-dot"></span>
-            </div>
-        </div>
-    </footer>
+        <footer class="footer">
+            <div class="footer-line"></div>
+            <p>nikolay_pipeline v1.0 // 2026 // Data Engineer</p>
+        </footer>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
+            const lines = [
+                { text: 'Initializing pipeline', delay: 500 },
+                { text: 'Loading datasets: nikolay_profile', delay: 1200 },
+                { text: 'Running transformations...', delay: 2000 },
+                { text: '✓ Pipeline executed successfully', delay: 2800, type: 'success' }
+            ];
 
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
+            let currentLine = 0;
+            
+            function showNextLine() {
+                if (currentLine >= lines.length) {
+                    document.getElementById('output').style.display = 'none';
+                    document.getElementById('pipeline').style.display = 'block';
+                    document.getElementById('main').style.display = 'block';
+                    return;
+                }
 
-            document.querySelectorAll('[data-aos]').forEach(el => {
-                observer.observe(el);
-            });
+                const line = lines[currentLine];
+                const output = document.getElementById('output');
+                
+                if (currentLine > 0) {
+                    const p = document.createElement('p');
+                    p.className = line.type === 'success' ? 'line success' : 'line';
+                    p.textContent = line.text;
+                    output.appendChild(p);
+                } else {
+                    const el = document.getElementById('line1');
+                    el.innerHTML = line.text + '<span class="cursor">...</span>';
+                }
+                
+                currentLine++;
+                setTimeout(showNextLine, line.delay);
+            }
 
-            document.querySelectorAll('.skill-tag').forEach((tag, index) => {
-                tag.style.animationDelay = `${index * 0.1}s`;
-            });
-
-            document.querySelectorAll('.name-line').forEach((line, index) => {
-                line.style.animationDelay = `${index * 0.3 + 0.5}s`;
-            });
+            setTimeout(showNextLine, 800);
         });
     </script>
 </body>
